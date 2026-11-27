@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.kojaeeon.dashboard.shared.Frontmatter;
 import org.springframework.stereotype.Component;
 
+/** MD 프론트매터를 DB 접속·SQL·코드 생성 설정으로 변환합니다. 필수 항목과 지원 옵션은 실행 전에 검증합니다. */
 @Component
 public class QueryProfileParser {
 

@@ -1,3 +1,4 @@
+/** 화면 시작점: Thymeleaf가 만든 HTML에 Vue 로직을 연결합니다. 페이지는 최초 한 번만 마운트하고 숨김 상태로 보관해 메뉴 이동 후에도 입력값을 유지합니다. */
 import { createApp, h, reactive, type Component } from 'vue'
 import { Quasar, Dialog, Notify } from 'quasar'
 import * as QuasarComponents from 'quasar'
@@ -68,6 +69,7 @@ function clearQuery() {
   }
 }
 
+// 서버 HTML을 Vue 템플릿으로 사용합니다. 페이지별 props와 이벤트는 여기서 연결합니다.
 function mount(page: Page, host: HTMLElement, widget: Component) {
   const panel = { ...widget, template: host.innerHTML }
   const app = createApp({
@@ -80,6 +82,7 @@ function mount(page: Page, host: HTMLElement, widget: Component) {
           })
         case 'ui-test':
           return h(panel, { dark: state.settings.app_theme === 'dark' })
+        // DB 조회 결과는 queryId만 전달하고 실제 컬럼 스냅샷은 코드 생성 화면이 서버에서 읽습니다.
         case 'database':
           return h(panel, {
             dark: state.settings.app_theme === 'dark',
@@ -99,6 +102,7 @@ function mount(page: Page, host: HTMLElement, widget: Component) {
   mounted.add(page)
 }
 
+// 이미 연 화면은 재사용합니다. 처음 여는 메뉴만 서버 HTML과 해당 화면 모듈을 가져옵니다.
 async function showPage(page: Page, url: URL, push = false) {
   const request = ++navigation
   showMessage('')
@@ -112,6 +116,7 @@ async function showPage(page: Page, url: URL, push = false) {
       if (!host) throw new Error('화면을 찾을 수 없습니다.')
     }
     const widget = mounted.has(page) ? undefined : (await pages[page]()).default
+    // 메뉴를 빠르게 바꿨을 때 이전 요청이 늦게 도착해 최신 화면을 덮어쓰는 것을 막습니다.
     if (request !== navigation) return
 
     if (page === 'codegen') state.queryId = url.searchParams.get('queryId')

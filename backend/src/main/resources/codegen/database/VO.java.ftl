@@ -4,7 +4,7 @@ package ${package};
 import ${type};
 </#list>
 
-/** ${description} */
+/** ${description} 데이터를 전달하는 객체입니다. DB 컬럼을 Java 속성으로 변환했습니다. */
 public class ${service}VO {
 <#list columns as column>
 <#if column.comment?has_content>

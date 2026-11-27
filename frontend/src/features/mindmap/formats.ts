@@ -1,3 +1,4 @@
+/** 마인드맵 JSON·DOT·Mermaid 형식의 읽기/쓰기를 담당합니다. 내부 그래프 모델을 기준으로 형식별 표현을 변환합니다. */
 import dot from '@dagrejs/graphlib-dot'
 import { api } from '../../shared/api'
 import {

@@ -7,6 +7,7 @@ import org.springframework.core.io.*;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+/** UI 테스트 MD 조회·단계 검사·실행·중지·보고서 다운로드 API입니다. 브라우저 자동화는 별도 작업자에서 실행합니다. */
 @RestController
 @RequestMapping("/api/ui-tests")
 public class UiTestController {

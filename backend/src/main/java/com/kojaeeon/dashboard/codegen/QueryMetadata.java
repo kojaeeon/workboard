@@ -4,7 +4,7 @@ import com.kojaeeon.dashboard.database.*;
 import java.util.*;
 import org.springframework.stereotype.Component;
 
-/** Converts either metadata rows or JDBC result columns into one DB-neutral model. */
+/** 메타데이터 조회 행 또는 JDBC 결과 컬럼을 공통 생성 모델로 변환합니다. Java 속성명·자료형·PK·입력/수정 가능 컬럼을 결정합니다. */
 @Component
 public class QueryMetadata {
 
@@ -126,6 +126,7 @@ public class QueryMetadata {
     var seenNames = new HashSet<String>();
     var seenProperties = new HashSet<String>();
     var imports = new TreeSet<String>();
+    // metadata 모드는 조회 결과의 한 행을 컬럼 하나로 해석합니다. result_columns 모드는 JDBC 결과 컬럼 자체를 사용합니다.
     if (settings.mode().equals("metadata")) {
       if (result.rows().isEmpty()) throw new IllegalArgumentException(
         "컬럼 메타데이터 조회 결과가 없습니다."
@@ -197,6 +198,7 @@ public class QueryMetadata {
       .filter(c -> c.pkPosition() > 0)
       .sorted(Comparator.comparingInt(Column::pkPosition))
       .toList();
+    // DB 생성 컬럼은 INSERT에서, PK와 생성 컬럼은 UPDATE의 SET 절에서 제외합니다.
     var insertable = columns
       .stream()
       .filter(c -> !c.generated())
@@ -205,6 +207,7 @@ public class QueryMetadata {
       .stream()
       .filter(c -> c.pkPosition() == 0 && !c.generated())
       .toList();
+    // PK가 없으면 대상을 특정할 수 없으므로 단건 조회·수정·삭제 코드를 만들지 않습니다.
     if (keys.isEmpty()) warnings.add(
       "PK 정보가 없어 단건 조회·수정·삭제 코드는 생성하지 않았습니다."
     );

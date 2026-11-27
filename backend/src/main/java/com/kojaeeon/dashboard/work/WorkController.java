@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.web.bind.annotation.*;
 
+/** Work 보드의 조회·추가·수정·삭제 API입니다. 요청 값을 검증하고 SQL 처리는 WorkRepository에 맡깁니다. */
 @RestController
 @RequestMapping("/api/work")
 public class WorkController {

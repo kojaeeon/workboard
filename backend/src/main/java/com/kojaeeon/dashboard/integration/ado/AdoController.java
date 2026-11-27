@@ -4,6 +4,7 @@ import com.kojaeeon.dashboard.shared.ApiErrors.Error;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/** Work 화면의 WIQL 실행 요청을 받는 API입니다. ADO 통신과 응답 가공은 AdoService가 담당합니다. */
 @RestController
 @RequestMapping("/api/ado")
 public class AdoController {

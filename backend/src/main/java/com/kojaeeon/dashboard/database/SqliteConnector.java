@@ -5,6 +5,7 @@ import java.sql.*;
 import java.util.Properties;
 import org.springframework.stereotype.Component;
 
+/** 기존 SQLite 파일을 조회용으로 엽니다. 대시보드 저장용 DataSource와 구분되는 DB 조회 연결입니다. */
 @Component
 public class SqliteConnector implements DatabaseConnector {
 

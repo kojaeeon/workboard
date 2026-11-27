@@ -8,6 +8,7 @@ import java.util.*;
 import java.util.zip.*;
 import org.springframework.stereotype.Service;
 
+/** 코드 생성과 다운로드를 묶는 서비스입니다. MD 자동 입력, 샘플/DB 결과 생성, 미리보기 보관, 동일 내용의 UTF-8 ZIP 생성을 담당합니다. */
 @Service
 public class CodeGenService {
 
@@ -45,6 +46,7 @@ public class CodeGenService {
     this.queryResults = queryResults;
   }
 
+  // MD 본문이 아닌 맨 앞 YAML의 workItem에서 4개 입력을 모두 읽고, 화면에 보여줄 YAML도 함께 만듭니다.
   public Inputs read(String markdown) {
     Object raw = frontmatter.read(markdown).get("workItem");
     if (!(raw instanceof Map<?, ?> item)) throw new IllegalArgumentException(
@@ -68,9 +70,11 @@ public class CodeGenService {
     );
   }
 
+  // 검증한 입력으로 생성한 파일을 복사해 보관합니다. synchronized는 동시 요청의 보관 목록 변경을 직렬화합니다.
   public synchronized Preview preview(GenerationRequest request) {
     request.validate();
     var files = List.copyOf(generator.generate(request));
+    // 다운로드 때 처음 실패하지 않도록 미리보기 단계에서 ZIP 경로와 중복 파일명도 검증합니다.
     buildZip(files);
     var result = new Preview(
       UUID.randomUUID().toString(),
@@ -85,6 +89,7 @@ public class CodeGenService {
     return result;
   }
 
+  // DB를 다시 조회하지 않고 서버 메모리에 보관한 queryId의 컬럼 스냅샷으로 생성합니다.
   public synchronized Preview previewFromQuery(String queryId, GenerationRequest request) {
     var result = queryResults.get(queryId);
     var generated = queryGenerator.generate(request, result);
@@ -110,6 +115,7 @@ public class CodeGenService {
     return preview;
   }
 
+  // 미리보기 본문을 UTF-8로 그대로 압축합니다. 절대 경로와 상위 폴더 이동을 포함하는 경로는 거부합니다.
   public static byte[] buildZip(List<CodeGenerator.GeneratedFile> files) {
     if (files.isEmpty()) throw new IllegalArgumentException("다운로드할 생성 파일이 없습니다.");
     var names = new HashSet<String>();

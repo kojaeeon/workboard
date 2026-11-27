@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.system.ApplicationHome;
 import org.springframework.stereotype.Service;
 
+/** UI 테스트의 별도 JVM 시작·상태 조회·중지를 관리합니다. 실행별 폴더에 입력 복사본과 보고서·로그·증적을 보관합니다. */
 @Service
 public class UiTestRuns {
 

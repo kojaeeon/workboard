@@ -13,6 +13,7 @@ import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+/** 문서 CRUD·파일 업로드·로컬 폴더·PDF 출력 API입니다. SQLite 문서와 서버 PC의 원본 파일 처리를 구분해 연결합니다. */
 @RestController
 @RequestMapping("/api/documents")
 public class DocumentController {

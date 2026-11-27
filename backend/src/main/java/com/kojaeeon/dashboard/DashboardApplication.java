@@ -3,6 +3,7 @@ package com.kojaeeon.dashboard;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/** 애플리케이션 시작점입니다. 일반 실행은 Spring Boot를, 전용 인수는 UI 테스트 작업자나 브라우저 설치를 실행합니다. */
 @SpringBootApplication
 public class DashboardApplication {
 

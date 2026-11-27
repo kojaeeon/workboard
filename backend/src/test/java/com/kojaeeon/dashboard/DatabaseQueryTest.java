@@ -184,6 +184,27 @@ class DatabaseQueryTest {
   }
 
   @Test
+  void builtInWorkExampleGeneratesCommentedCrudFromEmptyTable() throws Exception {
+    assertThat(profiles.list().sources()).extracting(MarkdownSources.Source::key)
+      .contains("example:codegen-work-query.md");
+    String markdown = profiles.open("example:codegen-work-query.md").markdown()
+      .replace("data/dashboard.db", dashboard.toString().replace('\\', '/'));
+    var result = queries.execute(markdown);
+    assertThat(result.rows()).hasSize(5);
+    var request = new CodeGenService(new PreviewCodeGenerator(), new Frontmatter()).read(markdown).values();
+    var preview = codegen.previewFromQuery(result.id(), request);
+    assertThat(preview.files()).hasSize(5);
+    String xml = preview.files().stream().filter(f -> f.language().equals("xml"))
+      .findFirst().orElseThrow().content();
+    assertThat(xml).contains("<insert id=\"insert\"", "<update id=\"update\"", "<delete id=\"delete\"",
+      "INSERT INTO \"work_items\" (\"title\", \"status\", \"notes\", \"updated_at\")",
+      "WHERE \"id\" = #{id,jdbcType=INTEGER}", "DB 컬럼명과 Java 속성명");
+    assertThat(preview.files().stream().filter(f -> f.path().endsWith("WorkItemVO.java"))
+      .findFirst().orElseThrow().content()).contains("Long id", "String updatedAt", "작업 제목");
+    compile(preview.files());
+  }
+
+  @Test
   void querySnapshotGeneratesCompilableJavaAndBoundMapperXml() throws Exception {
     Path file = fixture();
     var result = queries.execute(metadata(file));

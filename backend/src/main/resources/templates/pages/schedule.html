@@ -1,3 +1,4 @@
+<!-- 일정 화면 구조입니다. 달력과 일정 편집 폼의 상태·이벤트는 SchedulePage.ts에서 관리합니다. -->
 <section class="page" th:fragment="content">
     <h1 class="page-title">일정</h1>
     <p class="muted page-subtitle">
@@ -37,6 +38,7 @@
         :label="`${event.start.replace('T', ' ').slice(0, event.allDay ? 10 : 16)} · ${event.title}`"
         @click="open(event.id)"
     ></q-btn></q-expansion-item>
+    <!-- 달력 선택과 목록 수정에서 같은 일정 입력 폼을 엽니다. -->
     <q-dialog v-model="dialog"
       ><q-card style="width: 576px; max-width: 100%" class="column column-gap"
         ><div class="text-h6">{{ form.id ? '일정 수정' : '새 일정' }}</div>

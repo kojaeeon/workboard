@@ -2,7 +2,7 @@ package com.kojaeeon.dashboard.database;
 
 import java.util.*;
 
-/** Contains only query data and generation settings; never retains credentials. */
+/** DB 조회의 컬럼 자료형·행 데이터·생성 설정을 함께 전달하는 결과 모델입니다. 이 스냅샷으로 SQL 재실행 없이 코드를 생성합니다. */
 public record QueryResult(
   String id,
   String title,

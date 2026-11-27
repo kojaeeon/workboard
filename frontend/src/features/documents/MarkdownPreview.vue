@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** 분리된 Markdown 블록을 본문·코드·Mermaid 컴포넌트로 표시하는 미리보기입니다. */
 import { computed } from 'vue'
 import 'highlight.js/styles/github.css'
 import MermaidDiagram from './MermaidDiagram.vue'

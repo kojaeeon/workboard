@@ -5,6 +5,7 @@ import java.util.Properties;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
+/** DB2 LUW JDBC 연결을 생성합니다. MD의 접속 설정과 서버 환경변수로 지정한 인증 정보를 사용합니다. */
 @Component
 public class Db2Connector implements DatabaseConnector {
 

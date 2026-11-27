@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
+/** 마인드맵 JSON과 노드 유형을 SQLite에 저장합니다. revision을 비교해 다른 화면에서 수정한 내용을 덮어쓰지 않도록 합니다. */
 @Repository
 public class MindMapRepository {
 

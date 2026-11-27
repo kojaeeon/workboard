@@ -14,6 +14,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
 
+/** 화면이 보낸 문서 HTML을 정리하고 Chromium으로 PDF를 만듭니다. PDF 출력에 필요한 리소스와 브라우저 실행을 관리합니다. */
 @Service
 class DocumentPdf {
 

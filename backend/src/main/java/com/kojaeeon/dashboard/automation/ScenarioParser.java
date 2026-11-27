@@ -7,6 +7,7 @@ import java.net.URI;
 import java.util.*;
 import org.springframework.stereotype.Component;
 
+/** UI 테스트 MD의 단계와 브라우저 설정을 검증합니다. 별도 브라우저 MD에 명시한 필드만 병합하고 화면 입력을 최종 적용합니다. */
 @Component
 public class ScenarioParser {
 

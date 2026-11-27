@@ -13,6 +13,7 @@ import org.jsoup.Jsoup;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
+/** ADO에 WIQL과 상세 조회를 요청하고 응답 필드를 그리드용 컬럼·행으로 변환합니다. PAT 등 접속 설정은 서버 환경에서 읽습니다. */
 @Service
 public class AdoService {
 

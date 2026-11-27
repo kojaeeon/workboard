@@ -1,3 +1,4 @@
+/** UI 테스트 화면 로직입니다. MD 단계 검사 후 실행을 요청하고 보고서를 주기적으로 조회해 단계 상태와 증적 다운로드를 갱신합니다. */
 import { defineComponent } from 'vue'
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { api, act, error } from '../../shared/api'
@@ -248,6 +249,7 @@ export default defineComponent({
       files.value = value.running ? [] : value.files
       if (!value.running) stopping.value = false
     }
+    // 별도 JVM의 보고서를 주기적으로 조회합니다. 완료·실패·중지 상태에 따라 화면과 폴링을 갱신합니다.
     async function poll() {
       if (disposed || !report.value) return
       try {
@@ -258,6 +260,7 @@ export default defineComponent({
         if (!disposed && running.value) timer = setTimeout(poll, 500)
       }
     }
+    // 현재 입력값으로 실행 복사본을 만들고 실행 ID를 받아 보고서 조회를 시작합니다.
     async function start() {
       if (disabled.value || browserError.value) return
       starting.value = true
@@ -299,6 +302,7 @@ export default defineComponent({
       await refresh()
       await load(selected.value)
     })
+    // 컴포넌트가 제거되면 타이머를 정리해 더 이상 화면에 없는 실행을 반복 조회하지 않도록 합니다.
     onBeforeUnmount(() => {
       disposed = true
       if (timer) clearTimeout(timer)

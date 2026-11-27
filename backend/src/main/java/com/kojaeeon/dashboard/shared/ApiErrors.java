@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+/** 요청 검증 실패와 저장 충돌 등의 예외를 HTTP 오류 응답으로 바꿉니다. 화면은 응답의 message를 알림으로 표시합니다. */
 @RestControllerAdvice
 public class ApiErrors {
 

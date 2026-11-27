@@ -8,6 +8,7 @@ import java.net.URI;
 import java.nio.file.*;
 import java.util.*;
 
+/** 검증된 시나리오 동작을 Playwright 조작으로 변환합니다. 대상 찾기·입력·클릭·대기·스크린샷과 중지 확인을 담당합니다. */
 public class PlaywrightActions {
 
   private Page page;

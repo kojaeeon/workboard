@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+/** 서버의 이미지 폴더를 정적 리소스 URL에 연결합니다. 화면에서 사용하는 이미지 경로 설정을 담당합니다. */
 @Configuration
 public class StaticFilesConfig implements WebMvcConfigurer {
 

@@ -81,6 +81,8 @@ Thymeleaf가 공통 레이아웃과 메뉴별 HTML을 제공합니다. 기존 �
 
 ## 코드 생성
 
+바로 따라 하려면 **코드 생성 → MD에서 자동 입력 → 기본 예시 · 작업 코드 생성**을 선택하세요. [샘플 입력과 예상 출력](examples/codegen-sample.md)을 함께 제공합니다. 실제 CRUD 예시는 **DB 조회 → SQLite · 작업 CRUD 코드 생성 예시 → SQL 실행 → code_gen으로 보내기** 순서이며, [작업 테이블 예시](examples/codegen-work-query.md)에 컬럼·PK·생성 파일과 적용 방법을 설명했습니다. 두 예시는 JAR에도 포함됩니다.
+
 두 가지 모드를 제공합니다. **샘플 모드**는 원본 Jinja2 샘플 출력을 Java FreeMarker로 유지합니다. **DB 결과 모드**는 DB조회에서 전달한 실제 컬럼·자료형·PK·생성 컬럼 정보로 VO, Controller, Service, Mapper Java 인터페이스·XML을 생성합니다. 입력이 바뀌면 이전 다운로드를 비활성화하고, ZIP은 서버가 보관한 미리보기의 파일 내용 그대로 생성합니다.
 
 `DB조회` → MD 선택 또는 불러오기 → 접속정보·SQL·매개변수 수정 → `SQL 실행` → `code_gen으로 보내기` → 생성 정보 확인 → `코드 미리보기` 순서입니다. [SQLite 예시](examples/db-query-sqlite.md), [DB2 LUW 예시](examples/db-query-db2.md)를 포함했습니다. 상세 형식과 확장 방법은 [DB조회 안내](docs/database-query.md)를 참고하세요.
@@ -97,6 +99,8 @@ npm.cmd --prefix frontend test
 프런트엔드는 원본이 생성한 변환 파일을 기준으로 DOT·flowchart·mindmap·JSON 왕복, 특수문자·줄바꿈·요약·관계 보존을 검증합니다. 서버는 별도 임시 DB와 HTTP ADO 스텁을 사용해 실제 서버·사용자 파일에 영향을 주지 않습니다.
 
 ## 코드 구조
+
+소스에는 한글로 파일의 역할과 주요 처리 흐름을 설명했습니다. 화면을 이해할 때는 `WorkspaceController.java` → `templates/workspace.html` → `frontend/src/main.ts` → `templates/pages/<메뉴>.html`과 `frontend/src/features/<기능>/*Page.ts` 순서로 읽으면 됩니다. HTML은 배치와 이벤트 연결, TypeScript는 입력 상태와 API 호출, Java Controller·Service·Repository는 요청 처리·업무 규칙·DB 저장을 담당합니다. DB 결과 모드로 생성하는 Java·Mapper XML에도 계층별 역할과 PK·생성 컬럼 처리에 대한 한글 설명을 포함했습니다.
 
 `backend/src/main/java/com/kojaeeon/dashboard`와 `frontend/src/features`를 같은 기능 단위로 나눴습니다. Controller는 HTTP, Service는 규칙과 외부 실행, Repository는 SQL을 담당합니다. 단순 Work CRUD는 Repository와 요청 검증으로 구성했습니다. SQL 스키마는 `backend/src/main/resources/db/migration`에 있습니다. 현재 V001은 기존 DB에 없는 테이블·인덱스를 생성하는 멱등 초기화이며, 자동 버전 관리 프레임워크는 도입하지 않았습니다.
 

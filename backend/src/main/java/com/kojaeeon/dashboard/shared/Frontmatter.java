@@ -8,6 +8,7 @@ import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.SafeConstructor;
 
+/** Markdown 맨 앞의 YAML 프론트매터를 읽습니다. 문서 본문과 실행·코드 생성용 설정을 분리할 때 사용합니다. */
 @Component
 public class Frontmatter {
 

@@ -6,7 +6,7 @@ import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.WaitUntilState;
 import java.nio.file.*;
 
-/** Entrypoint used by the isolated child JVM, without starting Spring or SQLite. */
+/** Spring과 SQLite를 시작하지 않는 별도 JVM의 UI 테스트 작업자입니다. 브라우저를 실행하고 각 단계 결과와 증적을 저장합니다. */
 public final class UiTestWorker {
 
   private UiTestWorker() {}

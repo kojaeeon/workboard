@@ -5,6 +5,7 @@ import java.io.StringWriter;
 import java.util.*;
 import org.springframework.stereotype.Component;
 
+/** MD나 직접 입력한 기본 정보로 샘플 파일을 생성합니다. 실제 컬럼과 CRUD SQL은 QueryCodeGenerator의 DB 결과 모드에서 생성합니다. */
 @Component
 public class PreviewCodeGenerator implements CodeGenerator {
 

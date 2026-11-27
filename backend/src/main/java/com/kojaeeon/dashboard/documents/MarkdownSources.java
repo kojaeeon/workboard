@@ -6,6 +6,7 @@ import java.util.*;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
+/** 저장 문서·등록 폴더·허용된 내장 예시를 MD 선택 목록으로 제공합니다. 파일을 열 때도 등록 경로와 크기를 다시 확인합니다. */
 @Service
 public class MarkdownSources {
 
@@ -58,6 +59,7 @@ public class MarkdownSources {
           .sorted()
           .toList()) {
           Path real = file.toRealPath();
+          // 심볼릭 링크를 해석한 실제 경로도 등록 폴더 안에 있어야 하며, 중복 등록된 파일은 한 번만 표시합니다.
           if (!real.startsWith(realRoot) || !seen.add(real)) continue;
           sources.add(
             new Source(

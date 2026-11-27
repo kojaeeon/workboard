@@ -1,3 +1,4 @@
+/** FullCalendar 연결 컴포넌트입니다. 로컬 배포 자산을 순서대로 읽고 Vue의 일정 데이터와 달력 선택·이동 이벤트를 연결합니다. */
 import { loadResource } from './shared/resources.js';
 
 let assets;

@@ -1,3 +1,4 @@
+<!-- 마인드맵 화면 구조입니다. 목록과 저장·입출력 버튼은 MindMapPage.ts, 그래프 편집은 MindMapEditor.js가 담당합니다. -->
 <section class="page column" th:fragment="content">
     <h1 class="page-title">마인드맵</h1>
     <div class="row items-center" style="gap: 12px">
@@ -63,6 +64,7 @@
         @load_error="Notify.create({ type: 'negative', message: '마인드맵 로딩 실패: ' + $event })"
       ></mind-map-editor>
     </div>
+    <!-- 파일/텍스트를 내부 그래프로 변환해 편집기에 적용합니다. SQLite 저장은 별도로 실행합니다. -->
     <q-dialog v-model="importing"
       ><q-card style="width: 850px; max-width: 100%" class="column column-gap"
         ><div class="text-h6">맵 가져오기</div>

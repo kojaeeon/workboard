@@ -1,3 +1,4 @@
+/** 편집기 검색 결과의 위치를 개요 표시로 보여줍니다. 검색 결과가 긴 문서 어디에 분포하는지 확인할 때 사용합니다. */
 // Extend the bundled CodeMirror search without changing its matching rules.
 import { EditorView } from '@codemirror/view';
 import { StateEffect } from '@codemirror/state';

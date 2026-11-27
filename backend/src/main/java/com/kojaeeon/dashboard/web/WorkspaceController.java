@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.HandlerMapping;
 
+/** 메뉴 URL에 맞는 페이지 정보와 공통 레이아웃을 Thymeleaf에 전달합니다. 실제 화면 동작은 frontend/src/main.ts가 연결합니다. */
 @Controller
 class WorkspaceController {
 

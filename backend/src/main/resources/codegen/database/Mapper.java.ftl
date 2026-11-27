@@ -7,6 +7,7 @@ import org.apache.ibatis.annotations.Param;
 import ${type};
 </#list>
 
+/** ${description} SQL 호출 인터페이스입니다. 메서드명은 Mapper XML의 SQL id와 일치해야 합니다. */
 @Mapper
 public interface ${service}Mapper {
     List<${service}VO> findAll();

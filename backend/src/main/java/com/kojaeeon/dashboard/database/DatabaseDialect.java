@@ -1,6 +1,6 @@
 package com.kojaeeon.dashboard.database;
 
-/** SQL identifier rules and type differences used by generated code. */
+/** 코드 생성에 필요한 DB별 식별자·자료형 규칙의 확장 지점입니다. 새 DB 지원 시 연결 구현과 함께 추가합니다. */
 public interface DatabaseDialect {
   String type();
 

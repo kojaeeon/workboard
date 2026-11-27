@@ -6,6 +6,7 @@ import java.io.StringWriter;
 import java.util.*;
 import org.springframework.stereotype.Component;
 
+/** 실제 DB 조회 결과를 FreeMarker 템플릿에 적용합니다. Mapper 선택 시 Java 인터페이스와 XML을 함께 생성합니다. */
 @Component
 public class QueryCodeGenerator {
 
@@ -26,6 +27,7 @@ public class QueryCodeGenerator {
 
   public Output generate(GenerationRequest request, QueryResult result) {
     request.validate();
+    // DB별 컬럼 정보를 템플릿 공통 모델로 바꾼 뒤, FreeMarker에서 사용할 값들을 context에 넣습니다.
     var model = metadata.read(result, request);
     var context = new HashMap<String, Object>();
     context.put("package", request.package_path());
@@ -77,8 +79,10 @@ public class QueryCodeGenerator {
       request.service_name().replaceAll("([a-z0-9])([A-Z])", "$1-$2").toLowerCase(Locale.ROOT)
     );
     var files = new ArrayList<CodeGenerator.GeneratedFile>();
+    // 출력은 대상 프로젝트 기준 상대 경로입니다. 파일을 서버 소스에 쓰지 않고 미리보기 데이터로 반환합니다.
     String root = "src/main/java/" + request.package_path().replace('.', '/') + "/";
     for (String target : request.targets()) {
+      // MyBatis는 Java 인터페이스와 SQL XML이 한 쌍이므로 Mapper 하나를 선택해도 파일은 두 개입니다.
       if (target.equals("Mapper")) {
         files.add(
           render("Mapper.java.ftl", root + request.service_name() + "Mapper.java", "java", context)
@@ -100,6 +104,7 @@ public class QueryCodeGenerator {
         )
       );
     }
+    // 선택하지 않은 의존 클래스가 있으면 부분 생성은 허용하되 화면에 경고를 전달합니다.
     var warnings = new ArrayList<>(model.warnings());
     if (
       request.targets().contains("Controller") && !request.targets().contains("Service")

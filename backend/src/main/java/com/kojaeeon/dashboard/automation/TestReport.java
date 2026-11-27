@@ -2,7 +2,7 @@ package com.kojaeeon.dashboard.automation;
 
 import java.util.*;
 
-/** A worker publishes one complete immutable-file snapshot after every state change. */
+/** UI 테스트 전체 상태와 단계별 결과를 담습니다. 상태가 바뀔 때마다 ReportFiles가 완성된 JSON 스냅샷으로 저장합니다. */
 public class TestReport {
 
   public String title;

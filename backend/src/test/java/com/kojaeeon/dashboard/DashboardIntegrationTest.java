@@ -97,6 +97,23 @@ class DashboardIntegrationTest {
   }
 
   @Test
+  void builtInCodegenExampleLoadsAndProducesDownloadablePreview() throws Exception {
+    var listing = response(get("/api/codegen/sources"));
+    assertThat(listing.path("sources").get(0).path("key").asText())
+      .isEqualTo("example:codegen-sample.md");
+    var inputs = response(get("/api/codegen/inputs").param("key", "example:codegen-sample.md"));
+    assertThat(inputs.path("values").path("service_korean_name").asText()).isEqualTo("작업 관리");
+    var preview = response(post("/api/codegen/preview")
+      .contentType(MediaType.APPLICATION_JSON).content(encode(inputs.path("values"))));
+    assertThat(preview.path("files").size()).isEqualTo(4);
+    assertThat(preview.path("files").get(0).path("content").asText())
+      .contains("class WorkItemController", "// 샘플: 작업 관리");
+    mvc.perform(get("/api/codegen/previews/" + preview.path("id").asText() + "/zip"))
+      .andExpect(status().isOk())
+      .andExpect(content().contentType("application/zip"));
+  }
+
+  @Test
   void workspaceRendersEachPageAndItsNavigation() throws Exception {
     Map<String, String> pages = Map.of(
       "/",

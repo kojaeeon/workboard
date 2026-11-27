@@ -1,3 +1,4 @@
+/** 화면에서 사용하는 마인드맵 그래프 모델과 생성·변환 유틸리티입니다. 편집기와 형식 변환기가 같은 구조를 사용합니다. */
 export interface Style {
   background?: string | null
   color?: string | null

@@ -1,3 +1,4 @@
+<!-- 문서 화면 구조입니다. 목록·편집·미리보기 영역은 DocumentsPage.ts에서 관리하고 공통 편집기·렌더러를 연결합니다. -->
 <section class="page" th:fragment="content">
     <h1 class="page-title">Markdown Workspace</h1>
     <p class="muted page-subtitle">문서와 다이어그램을 한 곳에서 관리하세요.</p>
@@ -133,6 +134,7 @@
             @click="preview = document.content"
           ></q-btn>
         </div>
+        <!-- v-show는 편집기를 제거하지 않아 보기 모드를 바꿔도 편집 상태를 유지합니다. -->
         <q-card v-show="mode === 'text'" class="full-width min-w-0"
           ><div class="text-caption muted q-mb-md">
             Ctrl+F 찾기 · F3 다음 · Shift+F3 이전 · Esc 닫기

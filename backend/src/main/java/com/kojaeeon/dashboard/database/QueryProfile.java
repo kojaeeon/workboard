@@ -3,7 +3,7 @@ package com.kojaeeon.dashboard.database;
 import com.kojaeeon.dashboard.codegen.GenerationRequest;
 import java.util.*;
 
-/** MD format: connection, query, codegen, and the existing workItem fields. */
+/** DB 조회 설정의 데이터 모델입니다. 접속 정보·SQL 매개변수·조회 제한·코드 생성 옵션을 생성자에서 정규화하고 검증합니다. */
 public record QueryProfile(
   String title,
   ConnectionSettings connection,

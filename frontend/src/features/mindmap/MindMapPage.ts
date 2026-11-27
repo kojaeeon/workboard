@@ -1,3 +1,4 @@
+/** 마인드맵 화면 로직입니다. 목록·열기·저장·삭제와 형식별 입출력을 연결하며 revision으로 저장 충돌을 확인합니다. */
 import { defineComponent } from 'vue'
 import { nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { Notify } from 'quasar'
@@ -76,6 +77,7 @@ export default defineComponent({
         await replace(saved.graph, saved.title, saved)
       })
     }
+    // 현재 그래프와 revision을 함께 저장합니다. 성공 응답의 새 revision을 다음 저장에 사용합니다.
     async function save() {
       if (busy.value) return
       busy.value = true
@@ -134,6 +136,7 @@ export default defineComponent({
       })
       input.value = ''
     }
+    // 입력 형식을 내부 Graph로 변환한 뒤 편집기에 반영합니다. 저장은 별도 동작입니다.
     async function applyImport() {
       working.value = true
       try {

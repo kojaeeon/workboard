@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** ADO·DB 조회가 공통으로 쓰는 결과 그리드입니다. 전달받은 컬럼으로 정렬·필터·검색·선택·CSV 다운로드와 상세 보기 이벤트를 제공합니다. */
 import { computed, ref } from 'vue'
 import { AgGridVue } from 'ag-grid-vue3'
 import {
@@ -48,6 +49,7 @@ function csv() {
     fileName: props.fileName || 'wiql_result.csv',
     processCellCallback: (p) => {
       const text = p.value == null ? '' : String(p.value)
+      // 스프레드시트가 셀 내용을 수식으로 실행하지 않도록 위험한 시작 문자 앞에 작은따옴표를 붙입니다.
       return /^\s*[=+@-]/.test(text) ? "'" + text : text
     },
   })

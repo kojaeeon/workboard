@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** 코드 구문 강조와 원문 복사를 제공하는 공통 컴포넌트입니다. 호출 화면이 content와 language를 전달합니다. */
 import { computed } from 'vue'
 import hljs from 'highlight.js'
 import { act } from './api'

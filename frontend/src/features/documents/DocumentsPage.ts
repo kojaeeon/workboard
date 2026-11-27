@@ -1,3 +1,4 @@
+/** 문서 화면 로직입니다. SQLite 저장 문서와 로컬 원본 파일을 구분하고 편집·검색·미리보기·PDF 출력을 연결합니다. */
 import { defineComponent } from 'vue'
 import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import { api, act, confirm, success, error } from '../../shared/api'
@@ -98,6 +99,7 @@ export default defineComponent({
       if (value === 'render') preview.value = document.content
       else void nextTick(() => editor.value?.focus())
     }
+    // 현재 문서가 로컬 원본인지 SQLite 저장 문서인지에 따라 저장 API를 선택합니다. 로컬 원본은 revision도 함께 전달합니다.
     async function save() {
       if (busy.value) return
       busy.value = true
@@ -143,6 +145,7 @@ export default defineComponent({
           await refreshLibrary()
         })
     }
+    // 현재 편집 본문으로 PDF를 만듭니다. 저장 전 변경 내용도 출력에 포함됩니다.
     async function exportPdf() {
       if (pdfBusy.value) return
       pdfBusy.value = true

@@ -1,3 +1,4 @@
+/** 마인드맵의 SVG와 표시 스타일을 PNG로 내보냅니다. 편집 중인 그래프를 이미지로 저장할 때 사용합니다. */
 /** Capture laid-out nodes and vector connectors without re-running flex layout. */
 export async function exportMindMapPng(map: HTMLElement, scale: number, filename: string) {
   await document.fonts.ready

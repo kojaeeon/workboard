@@ -1,3 +1,4 @@
+/** 일정 화면 로직입니다. 날짜 선택·수정 폼·달력 이동 이벤트를 일정 API에 연결하고 조회 결과로 달력을 갱신합니다. */
 import { defineComponent } from 'vue'
 import { nextTick, reactive, ref } from 'vue'
 import Calendar from '../../Calendar.js'
@@ -131,6 +132,7 @@ export default defineComponent({
           success('일정을 삭제했습니다.')
         })
     }
+    // 달력의 드래그·크기 변경을 서버에 저장합니다. 실패 시 달력 표시를 서버 상태로 다시 맞춥니다.
     async function move(event: { id: string; start: string; end: string; allDay: boolean }) {
       try {
         await act(() =>

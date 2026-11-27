@@ -2,6 +2,7 @@ package com.kojaeeon.dashboard.codegen;
 
 import java.util.*;
 
+/** 코드 생성 화면의 입력 모델입니다. null·공백을 정리하고 테이블명·클래스명·패키지명·생성 대상을 검증합니다. */
 public record GenerationRequest(
   String table_name,
   String service_name,

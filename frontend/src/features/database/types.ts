@@ -1,3 +1,4 @@
+/** DB 조회 API 응답 타입입니다. 화면과 코드 생성 화면이 같은 컬럼·행·workItem·생성 설정 구조를 공유합니다. */
 export interface QueryWorkItem {
   table: string | null
   service: string | null

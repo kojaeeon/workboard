@@ -1,3 +1,4 @@
+<!-- Work/ADO 화면 구조입니다. 폼·보드·WIQL 입력은 WorkPage.ts의 상태와 함수에 연결됩니다. -->
 <section class="page" th:fragment="content">
     <h1 class="page-title">Work</h1>
     <p class="muted page-subtitle">아이디어에서 완성까지, 중요한 작업에 집중하세요.</p>
@@ -50,6 +51,7 @@
           ></q-btn></div
       ></q-card>
     </div>
+    <!-- 새 작업과 기존 작업 수정에 같은 폼을 사용합니다. 저장 동작은 WorkPage.ts가 구분합니다. -->
     <q-dialog v-model="dialog"
       ><q-card style="width: 576px; max-width: 100%" class="column column-gap"
         ><div class="text-h6">{{ form.id ? '작업 수정' : '새 작업' }}</div>

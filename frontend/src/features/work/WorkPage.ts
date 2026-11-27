@@ -1,3 +1,4 @@
+/** Work 보드와 ADO 조회 화면 로직입니다. 작업 CRUD는 /api/work, WIQL 실행은 /api/ado로 요청하고 결과를 공통 그리드에 전달합니다. */
 import { defineComponent } from 'vue'
 import { onMounted, reactive, ref } from 'vue'
 import { api, act, confirm } from '../../shared/api'
@@ -38,6 +39,7 @@ export default defineComponent({
       Object.assign(form, item || { id: null, title: '', status: 'todo', notes: '' })
       dialog.value = true
     }
+    // 폼의 id 유무에 따라 새 작업 등록과 기존 작업 수정을 구분하고 완료 후 보드 목록을 다시 읽습니다.
     async function save() {
       busy.value = true
       try {
@@ -61,6 +63,7 @@ export default defineComponent({
           await refresh()
         })
     }
+    // WIQL 응답이 제공하는 컬럼 구조를 그대로 공통 그리드에 전달합니다.
     async function query() {
       loading.value = true
       try {

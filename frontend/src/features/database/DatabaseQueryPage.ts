@@ -1,3 +1,4 @@
+/** DB 조회 화면 로직입니다. MD 편집 → 설정/접속 검사 → SQL 조회 → 결과 ID를 코드 생성으로 전달하는 흐름을 관리합니다. */
 import { defineComponent } from 'vue'
 import { computed, onMounted, ref } from 'vue'
 import { api, act, confirm, download, error, success } from '../../shared/api'
@@ -45,6 +46,7 @@ export default defineComponent({
         })) || [],
     )
     let loadRequest = 0
+    // 조회 조건이 달라지면 결과를 비우고 부모에게 알려, 코드 생성 화면의 오래된 조회 연결도 해제합니다.
     function discardResult() {
       if (result.value) emit('invalidate', result.value.id)
       result.value = undefined
@@ -71,6 +73,7 @@ export default defineComponent({
       location.value = profile.location
       message.value = status
     }
+    // 미저장 편집을 확인한 뒤 다른 MD로 교체합니다. 요청 번호로 뒤늦게 도착한 이전 선택 응답을 무시합니다.
     async function replaceProfile(read: () => Promise<Profile>, confirmation: string) {
       if (busy.value) return
       const request = ++loadRequest
@@ -132,6 +135,7 @@ export default defineComponent({
         busy.value = ''
       }
     }
+    // 설정 검사·접속 확인·실제 조회를 구분합니다. 조회 성공 응답에만 코드 생성에 전달할 결과 ID가 있습니다.
     async function execute(kind: 'validate' | 'connect' | 'query') {
       if (busy.value) return
       loadRequest++

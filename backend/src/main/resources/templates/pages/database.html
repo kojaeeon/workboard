@@ -1,3 +1,4 @@
+<!-- DB 조회 화면 구조입니다. MD 편집·검사·실행 버튼은 DatabaseQueryPage.ts와 연결되고 조회 결과 ID를 코드 생성 화면으로 전달합니다. -->
 <section class="page" th:fragment="content">
     <h1 class="page-title">DB조회</h1>
     <p class="muted page-subtitle">
@@ -92,6 +93,7 @@
       </div>
       <div role="status" style="white-space: pre-wrap">{{ message }}</div></q-card
     >
+    <!-- SQL 실행 성공 후에만 결과를 표시합니다. 결과 ID가 코드 생성 화면의 입력이 됩니다. -->
     <q-card v-if="result" class="column column-gap full-width"
       ><div class="row items-center row-gap">
         <div class="text-h6">조회 결과 · {{ result.title }}</div>

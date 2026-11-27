@@ -1,3 +1,4 @@
+/** Mermaid 전체화면 보기의 열기·닫기와 확대·이동 조작을 관리합니다. */
 export default async function fullscreen(original) {
     if (!original) return;
     const opener = document.activeElement;

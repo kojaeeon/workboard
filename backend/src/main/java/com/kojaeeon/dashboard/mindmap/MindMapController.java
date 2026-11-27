@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.web.bind.annotation.*;
 
+/** 마인드맵과 노드 유형 API입니다. 저장 시 그래프 검증과 revision 기반 충돌 검사를 연결합니다. */
 @RestController
 @RequestMapping("/api/mindmaps")
 public class MindMapController {

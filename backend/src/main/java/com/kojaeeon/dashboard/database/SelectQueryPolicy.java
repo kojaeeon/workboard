@@ -5,6 +5,7 @@ import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 import net.sf.jsqlparser.statement.select.Select;
 import org.springframework.stereotype.Component;
 
+/** SQL 구문을 분석해 조회에 허용된 SELECT인지 검사합니다. 실행 전에 데이터 변경문과 허용하지 않은 구문을 차단합니다. */
 @Component
 public class SelectQueryPolicy {
 

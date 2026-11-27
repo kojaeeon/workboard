@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
+/** 일정 원본과 검색용 시작·종료 타임스탬프를 SQLite에 저장하고 기간에 겹치는 일정을 조회합니다. */
 @Repository
 public class ScheduleRepository {
 

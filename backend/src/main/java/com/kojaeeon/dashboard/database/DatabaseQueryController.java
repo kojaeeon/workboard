@@ -4,6 +4,7 @@ import com.kojaeeon.dashboard.documents.MarkdownSources;
 import java.io.IOException;
 import org.springframework.web.bind.annotation.*;
 
+/** DB 조회 MD 관리·설정 검사·접속 확인·SQL 실행·결과 조회 API입니다. 화면 요청을 프로필 및 조회 서비스로 전달합니다. */
 @RestController
 @RequestMapping("/api/database")
 public class DatabaseQueryController {

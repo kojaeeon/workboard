@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Service;
 
+/** 일정의 시간·기간을 검증하고 서울 시간대로 변환합니다. 달력의 종일 일정 종료일은 해당 날짜를 포함하지 않는 경계입니다. */
 @Service
 public class ScheduleService {
 

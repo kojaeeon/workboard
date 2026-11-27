@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** Mermaid SVG의 렌더링과 확대·전체화면을 연결합니다. 입력이나 테마가 바뀌면 다이어그램을 다시 그립니다. */
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import fullscreen from './mermaidFullscreen.js'
 import { download, error } from '../../shared/api'

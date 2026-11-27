@@ -2,7 +2,7 @@ package com.kojaeeon.dashboard.mindmap;
 
 import java.util.*;
 
-/** Wire format is deliberately identical to the original KJA graph JSON. */
+/** 마인드맵의 노드·관계·요약·스타일을 표현하는 데이터 모델입니다. 저장 전에 그래프 구조가 유효한지 검증합니다. */
 public record Graph(
   Integer version,
   String root,

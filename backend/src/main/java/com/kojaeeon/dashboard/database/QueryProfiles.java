@@ -9,6 +9,7 @@ import java.util.*;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
+/** DB 조회용 MD의 목록·열기·저장을 담당합니다. 내장 예시는 저장 문서로 복사하고 기존 문서는 revision을 확인해 저장합니다. */
 @Service
 public class QueryProfiles {
 
@@ -46,12 +47,19 @@ public class QueryProfiles {
     all.add(
       new MarkdownSources.Source("example:db-query-db2.md", "DB2 LUW · 컬럼 조회 예시", "내장 예시")
     );
+    all.add(
+      new MarkdownSources.Source(
+        "example:codegen-work-query.md", "SQLite · 작업 CRUD 코드 생성 예시", "내장 예시"
+      )
+    );
     all.addAll(list.sources());
     return new MarkdownSources.Listing(all, list.warnings());
   }
 
   public ProfileDocument open(String key) throws IOException {
-    if (Set.of("example:db-query-sqlite.md", "example:db-query-db2.md").contains(key)) try (
+    if (Set.of(
+      "example:db-query-sqlite.md", "example:db-query-db2.md", "example:codegen-work-query.md"
+    ).contains(key)) try (
       var input = new ClassPathResource("examples/" + key.substring(8)).getInputStream()
     ) {
       return new ProfileDocument(

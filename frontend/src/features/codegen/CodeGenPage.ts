@@ -1,3 +1,4 @@
+/** 코드 생성 화면 로직입니다. MD 자동 입력 또는 DB 조회 ID로 생성 정보를 준비하고 미리보기 파일·선택 파일·ZIP 다운로드 ID를 관리합니다. */
 import { defineComponent } from 'vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { api, act, error } from '../../shared/api'
@@ -60,6 +61,7 @@ export default defineComponent({
     const selected = computed(() => files.value.find((file) => file.path === selectedPath.value))
     let inputVersion = 0,
       mdVersion = 0
+    // 입력과 기존 다운로드가 어긋나지 않도록 입력 변경 시 미리보기 파일과 생성 ID를 함께 지웁니다.
     function invalidate() {
       inputVersion++
       files.value = []
@@ -85,6 +87,7 @@ export default defineComponent({
         refreshing.value = false
       }
     }
+    // MD 선택이 빠르게 바뀌면 마지막 선택의 응답만 적용합니다. 생성 대상 체크 상태는 사용자가 선택한 값을 유지합니다.
     async function applyMd(key: string | null) {
       selectedMd.value = key
       const version = ++mdVersion
@@ -114,6 +117,7 @@ export default defineComponent({
         }
       })
     }
+    // 샘플은 /preview, DB 조회 결과는 queryId를 포함해 /query-preview로 요청합니다.
     async function generate() {
       if (props.queryId && !querySource.value) {
         error(new Error('DB조회에서 결과를 다시 전달하세요.'))
@@ -135,6 +139,7 @@ export default defineComponent({
               'POST',
               props.queryId ? { queryId: props.queryId, request } : request,
             )
+            // 요청 중 입력이 바뀌었다면 이전 조건으로 생성된 응답을 표시하지 않습니다.
             if (version !== inputVersion) return
             files.value = result.files
             selectedPath.value = result.files[0]?.path || ''
@@ -153,6 +158,7 @@ export default defineComponent({
         busy.value = false
       }
     }
+    // 부모가 전달한 조회 ID가 바뀔 때 기존 결과를 비우고 새 스냅샷과 workItem 기본 정보를 읽습니다.
     let queryVersion = 0
     watch(
       () => props.queryId,

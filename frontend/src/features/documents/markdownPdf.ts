@@ -1,3 +1,4 @@
+/** 문서 본문을 HTML로 변환해 서버 PDF API로 보냅니다. 프론트매터를 제외하고 Mermaid SVG와 허용된 이미지 데이터를 포함합니다. */
 import { download } from '../../shared/api'
 import { blocks } from './markdown'
 import { renderCode, renderMarkdown } from './markdownRender'

@@ -4,6 +4,7 @@ import java.time.*;
 import java.util.*;
 import org.springframework.stereotype.Component;
 
+/** 조회 결과를 코드 생성에 재사용하도록 메모리에 보관합니다. 최대 20개, 30분 보관하며 재시작 시에는 사라집니다. */
 @Component
 public class QueryResultStore {
 

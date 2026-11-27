@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** CodeMirror 기반 Markdown 편집기입니다. 부모 화면의 본문과 변경 이벤트를 연결하고 검색·이동·테마를 제공합니다. */
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { basicSetup } from 'codemirror'
 import { EditorView, keymap } from '@codemirror/view'

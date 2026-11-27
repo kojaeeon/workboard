@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import ${type};
 </#list>
 
+/** ${description} 업무 처리 계층입니다. 입력 검증·기본값·변경 일시 등 업무 규칙을 이곳에 추가하세요. */
 @Service
 public class ${service}Service {
     private final ${service}Mapper mapper;
@@ -14,6 +15,7 @@ public class ${service}Service {
         this.mapper = mapper;
     }
 
+    // SQL 실행은 MyBatis Mapper에 위임합니다.
     public List<${service}VO> findAll() { return mapper.findAll(); }
 <#if keys?size gt 0>
     public ${service}VO findById(${keyArgs}) { return mapper.findById(${keyNames}); }

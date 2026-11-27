@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
+/** Markdown 문서와 등록 폴더를 SQLite에서 조회·저장합니다. 로컬 원본 파일을 직접 수정하는 기능은 별도 서비스가 담당합니다. */
 @Repository
 public class DocumentRepository {
 

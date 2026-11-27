@@ -5,6 +5,7 @@ import java.util.Set;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.web.bind.annotation.*;
 
+/** 화면·Mermaid 테마 설정을 조회하고 저장하는 API입니다. 허용한 설정 키와 값만 SQLite에 기록합니다. */
 @RestController
 @RequestMapping("/api/settings")
 public class SettingsController {

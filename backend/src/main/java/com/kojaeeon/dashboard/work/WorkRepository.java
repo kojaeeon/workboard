@@ -5,6 +5,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
+/** Work 작업을 SQLite에 저장합니다. id가 없으면 추가하고, 있으면 기존 작업의 제목·상태·메모를 수정합니다. */
 @Repository
 public class WorkRepository {
 

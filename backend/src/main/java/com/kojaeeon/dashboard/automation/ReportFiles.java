@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.*;
 
+/** UI 테스트 결과 JSON을 임시 파일에 완성한 뒤 교체합니다. 화면이 결과를 읽는 동안 불완전한 JSON이 노출되지 않도록 합니다. */
 public final class ReportFiles {
 
   private ReportFiles() {}

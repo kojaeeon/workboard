@@ -1,3 +1,4 @@
+/** Markdown을 프론트매터·일반 본문·코드·Mermaid 블록으로 나눕니다. 편집 미리보기와 PDF 출력이 같은 블록 구분을 사용합니다. */
 export interface Block {
   kind: 'markdown' | 'mermaid' | 'code' | 'frontmatter'
   source: string

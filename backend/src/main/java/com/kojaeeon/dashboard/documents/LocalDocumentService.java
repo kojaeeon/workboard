@@ -9,6 +9,7 @@ import java.security.MessageDigest;
 import java.util.*;
 import org.springframework.stereotype.Service;
 
+/** 서버 PC의 등록된 Markdown 파일을 읽고 저장합니다. 원본 인코딩·줄바꿈을 보존하며 revision으로 외부 변경을 감지합니다. */
 @Service
 public class LocalDocumentService {
 

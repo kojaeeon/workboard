@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import org.springframework.stereotype.Service;
 
+/** DB 조회 실행 흐름입니다. MD 파싱 → SELECT 검사 → 제한된 JDBC 조회 → 결과 스냅샷 보관 순서로 처리합니다. */
 @Service
 public class DatabaseQueryService {
 
@@ -89,6 +90,7 @@ public class DatabaseQueryService {
 
   public QueryResult execute(String markdown) throws IOException {
     var profile = parser.parse(markdown);
+    // 접속 전에 SQL 정책을 확인합니다. 명명 매개변수 값은 JDBC 바인딩으로 전달하며 SQL 문자열에 이어 붙이지 않습니다.
     policy.validate(profile.query().sql());
     long start = System.nanoTime();
     var expired = new AtomicBoolean(false);
@@ -100,8 +102,10 @@ public class DatabaseQueryService {
           profile.query().sql(),
           profile.query().parameters(),
           statement -> {
+            // 한 행을 추가로 읽어 제한 초과 여부를 판단합니다. 잘린 결과로 전체 테이블 코드를 생성하지 않도록 표시합니다.
             statement.setMaxRows(profile.query().max_rows() + 1);
             statement.setQueryTimeout(profile.query().timeout_seconds());
+            // 드라이버의 쿼리 제한과 별도 취소 타이머를 함께 사용해 실행 시간을 제한합니다.
             var timeout = timer.schedule(
               () -> {
                 expired.set(true);

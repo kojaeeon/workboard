@@ -1,3 +1,4 @@
+/** 캘린더와 편집기의 로컬 JS/CSS를 동적으로 읽습니다. 같은 URL의 Promise를 공유해 중복 로드를 막고 실패하면 재시도할 수 있게 캐시에서 제거합니다. */
 const loaded = new Map();
 export function loadResource(url) {
   if (!loaded.has(url)) loaded.set(url, new Promise((resolve, reject) => {

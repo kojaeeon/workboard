@@ -1,3 +1,4 @@
+/** Mind Elixir 편집기 연결 컴포넌트입니다. 그래프 편집·검색·복사·되돌리기를 관리하고 저장 요청은 부모 화면으로 전달합니다. */
 import {loadResource} from './shared/resources.js';
 import MindElixir from './vendor/MindElixir.js';
 import {exportMindMapPng} from './features/mindmap/exportPng';

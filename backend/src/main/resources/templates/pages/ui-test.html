@@ -1,7 +1,9 @@
+<!-- UI 테스트 화면 구조입니다. MD 입력·실행 버튼·단계 결과·증적 링크는 UiTestPage.ts와 연결됩니다. -->
 <section class="page" th:fragment="content">
     <h1 class="page-title">UI_TEST</h1>
     <p class="muted page-subtitle">프론트메터로 정의하는 UI 테스트</p>
     <div class="ui-test-layout">
+      <!-- MD 입력과 실행 결과를 나눠 표시합니다. 실행 상태는 UiTestPage.ts의 보고서 폴링으로 갱신합니다. -->
       <q-card class="column column-gap ui-test-source"
         ><div class="text-h6">시나리오 문서</div>
         <div class="row full-width items-center row-gap">

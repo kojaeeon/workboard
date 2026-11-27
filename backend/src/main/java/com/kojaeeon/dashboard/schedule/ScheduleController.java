@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.web.bind.annotation.*;
 
+/** 달력 조회·등록·수정·이동·삭제 API입니다. 날짜 계산과 기간 검증은 ScheduleService에서 수행합니다. */
 @RestController
 @RequestMapping("/api/schedule")
 public class ScheduleController {
