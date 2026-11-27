@@ -128,6 +128,8 @@ class DashboardIntegrationTest {
       "ui-test",
       "/codegen",
       "codegen",
+      "/document-generation",
+      "document-generation",
       "/database",
       "database",
       "/mindmap",

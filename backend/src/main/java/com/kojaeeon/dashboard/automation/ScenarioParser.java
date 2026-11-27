@@ -60,7 +60,9 @@ public class ScenarioParser {
     Integer nth,
     JsonNode value,
     String url,
-    Integer timeout
+    Integer timeout,
+    @com.fasterxml.jackson.annotation.JsonProperty("case") String caseId,
+    ReportStep report
   ) {
     public Step {
       label = empty(label);
@@ -71,6 +73,11 @@ public class ScenarioParser {
       text = empty(text);
       syscode = empty(syscode);
       url = empty(url);
+      caseId = empty(caseId);
+      if (!caseId.isEmpty()) identifier(caseId);
+      if (report != null && !"screenshot".equals(action)) throw new IllegalArgumentException(
+        "report는 screenshot 동작에만 지정하세요."
+      );
       attr = attr == null ? Map.of() : Map.copyOf(attr);
       exact = exact == null ? true : exact;
       if (
@@ -145,11 +152,37 @@ public class ScenarioParser {
     }
   }
 
+  /** 요소 검색 label과 별개인 보고서용 업무 단계입니다. expected는 문서 설명이며 검증 명령이 아닙니다. */
+  public record ReportStep(String id, String title, String expected) {
+    public ReportStep {
+      identifier(id);
+      title = empty(title).strip();
+      expected = empty(expected).strip();
+      if (title.isBlank() || title.length() > 200 || expected.length() > 2000)
+        throw new IllegalArgumentException("보고 단계 제목은 1~200자, 기대 결과는 2000자 이하로 작성하세요.");
+    }
+  }
+
+  public record CaseDefinition(String title, String precondition) {
+    public CaseDefinition {
+      title = empty(title).strip();
+      precondition = empty(precondition).strip();
+      if (title.isBlank() || title.length() > 200 || precondition.length() > 2000)
+        throw new IllegalArgumentException("케이스 제목은 1~200자, 사전 조건은 2000자 이하로 작성하세요.");
+    }
+  }
+
+  private static void identifier(String value) {
+    if (value == null || !value.matches("[A-Za-z][A-Za-z0-9_-]{0,63}"))
+      throw new IllegalArgumentException("케이스·보고 단계 ID는 영문으로 시작하는 64자 이하 식별자여야 합니다.");
+  }
+
   public record Scenario(
     String title,
     Map<String, Object> work_item,
     BrowserConfig browser,
-    List<Step> steps
+    List<Step> steps,
+    Map<String, CaseDefinition> cases
   ) {}
 
   private final Frontmatter frontmatter;
@@ -213,7 +246,19 @@ public class ScenarioParser {
         work.getOrDefault("serviceNm", work.getOrDefault("menu", "UI 시나리오"))
       )
     );
-    return new Scenario(
+    var cases = new LinkedHashMap<String, CaseDefinition>();
+    if (metadata.containsKey("cases")) {
+      if (!(metadata.get("cases") instanceof Map<?, ?> definitions))
+        throw new IllegalArgumentException("cases는 케이스 ID: {title, precondition} 형식이어야 합니다.");
+      definitions.forEach((key, value) -> {
+        String id = String.valueOf(key);
+        identifier(id);
+        var definition = convert(value, CaseDefinition.class);
+        if (definition == null) throw new IllegalArgumentException("케이스 정의를 입력하세요.");
+        cases.put(id, definition);
+      });
+    }
+    var scenario = new Scenario(
       title,
       work,
       browser,
@@ -226,8 +271,12 @@ public class ScenarioParser {
           );
           return step;
         })
-        .toList()
+        .toList(),
+      Collections.unmodifiableMap(cases)
     );
+    // 실행 전에 구간을 결정해야 보고용 촬영 이전 실패도 올바른 업무 단계에 연결됩니다.
+    ScenarioReports.plan(scenario);
+    return scenario;
   }
 
   public ObjectNode browserOverride(String markdown) {

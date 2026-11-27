@@ -19,6 +19,10 @@ public class TestReport {
       strategy = "",
       error = "";
     public long duration_ms;
+    public String case_id = "", case_title = "", precondition = "", report_step_id = "",
+      report_step_title = "", expected = "";
+    public int report_order;
+    public List<String> artifacts = new ArrayList<>();
 
     public StepResult() {}
 
@@ -37,5 +41,17 @@ public class TestReport {
     for (int i = 0; i < scenario.steps().size(); i++) steps.add(
       new StepResult(i + 1, scenario.steps().get(i))
     );
+    for (var segment : ScenarioReports.plan(scenario)) {
+      for (int number = segment.from(); number <= segment.to(); number++) {
+        var step = steps.get(number - 1);
+        step.case_id = segment.caseId();
+        step.case_title = segment.caseTitle();
+        step.precondition = segment.precondition();
+        step.report_step_id = segment.id();
+        step.report_step_title = segment.title();
+        step.expected = segment.expected();
+        step.report_order = segment.order();
+      }
+    }
   }
 }

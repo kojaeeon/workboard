@@ -23,6 +23,7 @@ class WorkspaceController {
     new Page("schedule", "일정", "calendar_month"),
     new Page("ui-test", "UI 테스트", "science"),
     new Page("codegen", "코드 생성", "code"),
+    new Page("document-generation", "문서 생성", "article"),
     new Page("database", "DB 조회", "storage"),
     new Page("mindmap", "마인드맵", "account_tree")
   );
@@ -34,6 +35,7 @@ class WorkspaceController {
     "/schedule",
     "/ui-test",
     "/codegen",
+    "/document-generation",
     "/database",
     "/mindmap",
   })

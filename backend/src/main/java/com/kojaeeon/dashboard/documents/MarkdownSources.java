@@ -31,6 +31,7 @@ public class MarkdownSources {
     var warnings = new ArrayList<String>();
     var seen = new HashSet<Path>();
     if (examples) {
+      sources.add(new Source("example:ui-test-report.md", "보고서 라벨 예시 · 대상 앱 주소 수정", "examples/ui-test-report.md"));
       sources.add(
         new Source(
           "example:ui-test-smoke.md",
@@ -79,7 +80,7 @@ public class MarkdownSources {
   public Content read(String key, boolean recursive, boolean saved, boolean examples)
     throws IOException {
     if (key == null) throw new IllegalArgumentException("MD를 선택하세요.");
-    if (examples && Set.of("example:ui-test-smoke.md", "example:browser.md").contains(key)) {
+    if (examples && Set.of("example:ui-test-smoke.md", "example:browser.md", "example:ui-test-report.md").contains(key)) {
       String name = key.substring(8);
       try (var stream = new ClassPathResource("examples/" + name).getInputStream()) {
         return new Content("examples/" + name, LocalDocumentService.decode(stream.readAllBytes()));

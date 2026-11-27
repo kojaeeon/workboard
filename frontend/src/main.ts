@@ -14,6 +14,7 @@ const pages = {
   schedule: () => import('./features/schedule/SchedulePage'),
   'ui-test': () => import('./features/automation/UiTestPage'),
   codegen: () => import('./features/codegen/CodeGenPage'),
+  'document-generation': () => import('./features/documentgen/DocumentGenerationPage'),
   database: () => import('./features/database/DatabaseQueryPage'),
   mindmap: () => import('./features/mindmap/MindMapPage'),
 }
@@ -27,6 +28,7 @@ const links = [...document.querySelectorAll<HTMLAnchorElement>('.workspace-nav a
 const state = reactive({
   settings: { app_theme: 'light', mermaid_theme: 'default' },
   queryId: new URL(location.href).searchParams.get('queryId'),
+  reportRunId: new URL(location.href).searchParams.get('runId'),
 })
 const controls = [
   document.querySelector<HTMLSelectElement>('select[name=app_theme]')!,
@@ -69,6 +71,12 @@ function clearQuery() {
   }
 }
 
+function documentGeneration(id: string | null) {
+  const url = new URL(pageLink('document-generation').href)
+  if (id) url.searchParams.set('runId', id)
+  return url
+}
+
 // 서버 HTML을 Vue 템플릿으로 사용합니다. 페이지별 props와 이벤트는 여기서 연결합니다.
 function mount(page: Page, host: HTMLElement, widget: Component) {
   const panel = { ...widget, template: host.innerHTML }
@@ -81,7 +89,13 @@ function mount(page: Page, host: HTMLElement, widget: Component) {
             theme: state.settings.mermaid_theme,
           })
         case 'ui-test':
-          return h(panel, { dark: state.settings.app_theme === 'dark' })
+          return h(panel, {
+            dark: state.settings.app_theme === 'dark',
+            onGenerateDocument: (id: string) =>
+              void showPage('document-generation', documentGeneration(id), true),
+          })
+        case 'document-generation':
+          return h(panel, { runId: state.reportRunId })
         // DB 조회 결과는 queryId만 전달하고 실제 컬럼 스냅샷은 코드 생성 화면이 서버에서 읽습니다.
         case 'database':
           return h(panel, {
@@ -120,6 +134,7 @@ async function showPage(page: Page, url: URL, push = false) {
     if (request !== navigation) return
 
     if (page === 'codegen') state.queryId = url.searchParams.get('queryId')
+    if (page === 'document-generation') state.reportRunId = url.searchParams.get('runId')
     if (host.parentElement !== pageHost) pageHost.append(host)
     for (const panel of pageHost.children) (panel as HTMLElement).hidden = panel !== host
     if (widget) mount(page, host, widget)
@@ -183,7 +198,12 @@ async function start() {
         return
       event.preventDefault()
       const page = link.dataset.page as Page
-      const url = page === 'codegen' ? codegen(state.queryId) : new URL(link.href)
+      const url =
+        page === 'codegen'
+          ? codegen(state.queryId)
+          : page === 'document-generation'
+            ? documentGeneration(state.reportRunId)
+            : new URL(link.href)
       void showPage(page, url, true)
     })
   }

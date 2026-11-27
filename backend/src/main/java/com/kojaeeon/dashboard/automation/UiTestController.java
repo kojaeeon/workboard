@@ -17,7 +17,8 @@ public class UiTestController {
   public record Validation(
     String title,
     java.util.List<ScenarioParser.Step> steps,
-    ScenarioParser.BrowserConfig browser
+    ScenarioParser.BrowserConfig browser,
+    java.util.List<ScenarioReports.Segment> reportSteps
   ) {}
 
   private final ScenarioParser parser;
@@ -46,7 +47,8 @@ public class UiTestController {
     return new Validation(
       scenario.title(),
       scenario.steps(),
-      parser.effective(scenario.browser(), input.browserMarkdown(), null, null)
+      parser.effective(scenario.browser(), input.browserMarkdown(), null, null),
+      ScenarioReports.plan(scenario)
     );
   }
 
@@ -59,6 +61,11 @@ public class UiTestController {
   @PostMapping("/runs")
   public UiTestRuns.Snapshot start(@RequestBody UiTestRuns.Input input) throws IOException {
     return runs.start(input);
+  }
+
+  @GetMapping("/runs")
+  public java.util.List<UiTestRuns.Snapshot> list() throws IOException {
+    return runs.list();
   }
 
   @GetMapping("/runs/{id}")

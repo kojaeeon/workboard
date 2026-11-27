@@ -1,6 +1,6 @@
 # KJA_BOARD · Spring Boot 포팅
 
-Python/NiceGUI 대시보드의 **문서, Work, 일정, ADO WIQL, UI_TEST, code_gen, 마인드맵**을 포팅하고 **DB조회**를 추가했습니다. Java/Spring Boot + Thymeleaf + SQLite/JdbcClient를 사용합니다. ADO는 Work 내부에 있어 상단 탭은 7개입니다. 배포/백업은 제외했습니다.
+Python/NiceGUI 대시보드의 **문서, Work, 일정, ADO WIQL, UI_TEST, code_gen, 마인드맵**을 포팅하고 **DB조회·문서 생성**을 추가했습니다. Java/Spring Boot + Thymeleaf + SQLite/JdbcClient를 사용합니다. ADO는 Work 내부에 있어 상단 메뉴는 8개입니다. 배포/백업은 제외했습니다.
 
 원본 기준: [kojaeeon/dashboard, 804140b83b6a919803fdcd376f70eec4d713899b](https://github.com/kojaeeon/dashboard/tree/804140b83b6a919803fdcd376f70eec4d713899b).
 
@@ -40,6 +40,7 @@ npm.cmd --prefix frontend run build
 | ADO | Flat WIQL, 응답 메타데이터 기반 동적 컬럼, 200건 제한, ID 순서 유지, 정렬·필터·검색·선택·CSV·상세 보기 |
 | UI_TEST | MD 프론트매터 검증, 브라우저 MD 설정·부분 병합, 별도 JVM 실행·중지, 단계별 결과, 실패 시 후속 단계 건너뛰기, PNG·trace·JSON·로그 다운로드 |
 | code_gen | MD의 workItem 자동 입력, 기존 샘플 또는 DB 실제 컬럼 기반 Controller·Service·VO·Mapper Java/XML 생성, 파일 선택·복사, 미리보기와 동일한 UTF-8 ZIP 다운로드 |
+| 문서 생성 | ODS 기본 양식·수정 버전 등록, 정적 문서·예시·UI 테스트 결과, 케이스·업무 단계·실패 증적 연결, 데이터 미리보기·ODS 다운로드·생성 이력 |
 | DB조회 | 접속정보·SQL 프론트매터 MD 읽기·편집·저장, SQLite·DB2 LUW 실제 조회, 명명 매개변수·행/시간 제한, 동적 그리드·CSV, 결과 기반 실제 코드 생성 연결 |
 | 마인드맵 | 원본 Mind Elixir 편집기, 노드·관계·요약·유형·스타일, 검색·강조, 복사/붙여넣기, 실행 취소/다시 실행, 방향·확대·축소·전체화면, SQLite 저장·충돌 검사, DOT·Mermaid·JSON·PNG 입출력 |
 
@@ -88,6 +89,16 @@ Thymeleaf가 공통 레이아웃과 메뉴별 HTML을 제공합니다. 기존 �
 `DB조회` → MD 선택 또는 불러오기 → 접속정보·SQL·매개변수 수정 → `SQL 실행` → `code_gen으로 보내기` → 생성 정보 확인 → `코드 미리보기` 순서입니다. [SQLite 예시](examples/db-query-sqlite.md), [DB2 LUW 예시](examples/db-query-db2.md)를 포함했습니다. 상세 형식과 확장 방법은 [DB조회 안내](docs/database-query.md)를 참고하세요.
 
 샘플 템플릿은 `backend/src/main/resources/codegen`, DB 결과 템플릿은 그 아래 `database`에서 수정합니다. 다른 샘플 생성기는 `CodeGenerator` 구현으로 교체할 수 있습니다. DB 접속은 `DatabaseConnector`, 식별자·DB별 자료형 규칙은 `DatabaseDialect`로 확장합니다. 미리보기는 메모리에 최대 100개를 보관하며 앱을 재시작하면 다시 생성해야 합니다.
+
+## 문서 생성
+
+**문서 생성 → 양식·문서 데이터 선택 → 생성 정보 입력 → ODS 생성·미리보기 → ODS 다운로드** 순서입니다. 실제 실행이 없어도 **예시 결과**로 확인할 수 있습니다. **정적 문서**는 고정 양식과 직접 입력값만 사용합니다. UI 테스트 완료 후 **문서 생성으로 보내기**를 누르면 해당 실행이 선택됩니다.
+
+UI 테스트 MD에 `cases`, 동작의 `case`, screenshot의 `report: {id, title, expected}`를 지정하면 실행 동작을 업무 단계로 묶습니다. [보고서 라벨 예시](examples/ui-test-report.md)는 가상의 로그인 앱 문법이며 실행 시 대상 앱 URL과 요소를 수정해야 합니다. `label`·`attr`는 기존 요소 검색 용도로 유지합니다. 기대 결과 설명은 검증을 대신하지 않으며, 검증 없는 촬영은 미검증입니다. 첫 실패 이후의 케이스도 건너뜁니다.
+
+양식은 **양식 관리**에서 다운로드해 Calc·Excel로 수정하고 새 버전으로 등록합니다. 이름 범위와 반복표의 열 순서를 유지하세요. 반복표 아래의 행은 생성 시 교체합니다. 생성 파일은 항상 새 ID로 보관하며 기존 수정본을 덮어쓰지 않습니다. `DASHBOARD_DOCUMENT_PATH`(기본 `data/generated_documents`)에 양식·ODS·데이터 스냅샷·이력을 보관하므로 앱 재시작 후에도 열 수 있습니다. Excel·LibreOffice는 서버 실행에 필요하지 않습니다.
+
+미리보기는 셀 데이터 확인용입니다. 실제 서식·인쇄 배치는 ODS에서 확인하며 집계는 생성 시점의 값입니다. 자세한 이름 범위·구조·확장 방법은 [문서 생성 안내](docs/document-generation.md)를 참고하세요.
 
 ## 검증
 

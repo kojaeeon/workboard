@@ -144,6 +144,26 @@ public class UiTestRuns {
     return directory;
   }
 
+  /** 디스크의 이력을 읽으므로 앱을 재시작한 뒤에도 완료 실행을 문서에 사용할 수 있습니다. */
+  public synchronized List<Snapshot> list() throws IOException {
+    if (!Files.isDirectory(root)) return List.of();
+    var result = new ArrayList<Snapshot>();
+    try (var folders = Files.list(root)) {
+      for (var path : folders.filter(Files::isDirectory).sorted(Comparator.reverseOrder()).toList()) {
+        String id = path.getFileName().toString();
+        if (!id.matches("\\d{8}T\\d{6}Z-[a-f0-9]{8}")) continue;
+        try { result.add(snapshot(id)); }
+        catch (IOException | IllegalArgumentException ignored) { /* 손상된 실행 폴더는 목록에서 제외합니다. */ }
+        if (result.size() >= 100) break;
+      }
+    }
+    return List.copyOf(result);
+  }
+
+  public String scenario(String id) throws IOException {
+    return Files.readString(directory(id).resolve("scenario.md"));
+  }
+
   public synchronized Snapshot snapshot(String id) throws IOException {
     Path directory = directory(id);
     var run = runs.get(id);

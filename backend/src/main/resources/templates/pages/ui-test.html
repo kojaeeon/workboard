@@ -108,6 +108,7 @@
               :disable="!running || stopping"
               @click="stop"
             ></q-btn>
+            <q-btn flat label="문서 생성으로 보내기" icon="article" :disable="!canGenerateDocument" @click="generateDocument"></q-btn>
           </div>
           <div
             class="text-body2"
@@ -118,7 +119,9 @@
           </div>
           <div class="text-caption muted" style="overflow-wrap: anywhere">{{ output }}</div></q-card
         >
-        <q-table
+        <q-toggle v-model="reportView" label="케이스·업무 단계 보기"></q-toggle>
+        <q-table v-if="reportView" class="full-width" :columns="reportColumns" :rows="reportRows" row-key="id" :pagination="{ rowsPerPage: 15 }" wrap-cells></q-table>
+        <q-table v-else
           class="full-width"
           :columns="columns"
           :rows="rows"

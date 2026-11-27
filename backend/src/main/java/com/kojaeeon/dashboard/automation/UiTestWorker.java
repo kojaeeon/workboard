@@ -85,6 +85,8 @@ public final class UiTestWorker {
             try {
               current.strategy = actions.execute(scenario.steps().get(i), i + 1);
               current.status = "passed";
+              if (current.action.equals("screenshot"))
+                current.artifacts.add("%03d-screenshot.png".formatted(i + 1));
             } catch (PlaywrightActions.Cancelled e) {
               current.status = "cancelled";
               throw e;
@@ -100,6 +102,7 @@ public final class UiTestWorker {
                       .setFullPage(true)
                       .setTimeout(5000)
                   );
+                current.artifacts.add("failure.png");
               } catch (Exception ignored) {}
               throw e;
             } finally {

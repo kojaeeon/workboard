@@ -31,6 +31,16 @@ interface Validation {
   title: string
   steps: Step[]
   browser: Browser
+  reportSteps: {
+    caseId: string
+    caseTitle: string
+    id: string
+    title: string
+    expected: string
+    order: number
+    from: number
+    to: number
+  }[]
 }
 interface Result {
   number: number
@@ -40,6 +50,12 @@ interface Result {
   duration_ms: number | string
   strategy: string
   error: string
+  case_id?: string
+  case_title?: string
+  report_step_id?: string
+  report_step_title?: string
+  expected?: string
+  artifacts?: string[]
 }
 interface Report {
   id: string
@@ -57,7 +73,9 @@ export default defineComponent({
   props: {
     dark: { type: Boolean, required: true },
   },
-  setup() {
+  emits: ['generate-document'],
+  setup(_props, { emit }) {
+    const reportView = ref(false)
     const sources = ref<Source[]>([]),
       selected = ref('example:ui-test-smoke.md'),
       browserSelected = ref<string | null>(null),
@@ -92,6 +110,13 @@ export default defineComponent({
     const columns = [
       { name: 'number', label: '#', field: 'number', align: 'left' as const },
       { name: 'action', label: '동작', field: 'action', align: 'left' as const },
+      { name: 'case_id', label: '케이스', field: 'case_id', align: 'left' as const },
+      {
+        name: 'report_step_title',
+        label: '보고 단계',
+        field: 'report_step_title',
+        align: 'left' as const,
+      },
       { name: 'target', label: '대상', field: 'target', align: 'left' as const },
       {
         name: 'status',
@@ -101,6 +126,45 @@ export default defineComponent({
       },
       { name: 'duration_ms', label: 'ms', field: 'duration_ms', align: 'left' as const },
       { name: 'strategy', label: '요소 찾기', field: 'strategy', align: 'left' as const },
+      { name: 'error', label: '오류', field: 'error', align: 'left' as const },
+    ]
+    // 보고용 촬영이 아직 실행되지 않아도 파서가 확정한 구간으로 결과를 묶습니다.
+    const reportRows = computed(() => {
+      const groups = new Map<string, Result[]>()
+      for (const row of rows.value) {
+        const key = row.report_step_id || 'LEGACY-01'
+        if (!groups.has(key)) groups.set(key, [])
+        groups.get(key)!.push(row)
+      }
+      return [...groups.entries()].map(([id, group]) => ({
+        id,
+        caseId: group[0]!.case_id || '',
+        title: group[0]!.report_step_title || '전체 실행',
+        expected: group[0]!.expected || '',
+        range: `${group[0]!.number}~${group[group.length - 1]!.number}`,
+        status: group.some((s) => s.status === 'failed')
+          ? '실패'
+          : group.some((s) => s.status === 'cancelled')
+            ? '중지'
+            : group.some((s) => ['pending', 'running'].includes(s.status))
+              ? '대기 / 실행 중'
+              : group.every((s) => s.status === 'skipped')
+                ? '건너뜀'
+                : group.some((s) => s.status !== 'passed')
+                  ? '일부 미실행'
+                  : group.some((s) => s.action.startsWith('assert_'))
+                    ? '성공'
+                    : '미검증',
+        error: group.find((s) => s.error)?.error || '',
+      }))
+    })
+    const reportColumns = [
+      { name: 'caseId', label: '케이스', field: 'caseId', align: 'left' as const },
+      { name: 'id', label: '단계 ID', field: 'id', align: 'left' as const },
+      { name: 'title', label: '업무 단계', field: 'title', align: 'left' as const },
+      { name: 'expected', label: '기대 결과', field: 'expected', align: 'left' as const },
+      { name: 'range', label: '동작 범위', field: 'range', align: 'left' as const },
+      { name: 'status', label: '결과', field: 'status', align: 'left' as const },
       { name: 'error', label: '오류', field: 'error', align: 'left' as const },
     ]
     const scenarioSources = computed(() =>
@@ -136,15 +200,23 @@ export default defineComponent({
           browserMarkdown: browserError.value ? undefined : browserMarkdown.value,
         })
         title.value = result.title
-        rows.value = result.steps.map((step, i) => ({
-          number: i + 1,
-          action: step.action,
-          target: step.label || step.name || step.selector || step.id || step.text || step.url,
-          status: 'pending',
-          duration_ms: '',
-          strategy: '',
-          error: '',
-        }))
+        rows.value = result.steps.map((step, i) => {
+          const segment = result.reportSteps.find((s) => s.from <= i + 1 && s.to >= i + 1)
+          return {
+            number: i + 1,
+            action: step.action,
+            target: step.label || step.name || step.selector || step.id || step.text || step.url,
+            status: 'pending',
+            duration_ms: '',
+            strategy: '',
+            error: '',
+            case_id: segment?.caseId,
+            case_title: segment?.caseTitle,
+            report_step_id: segment?.id,
+            report_step_title: segment?.title,
+            expected: segment?.expected,
+          }
+        })
         message.value = `${result.steps.length}단계 · 프론트매터 검증 완료`
         if (sync) {
           browserPreview.value = result.browser
@@ -339,6 +411,13 @@ export default defineComponent({
       start,
       stop,
       artifact,
+      reportView,
+      reportRows,
+      reportColumns,
+      generateDocument: () => {
+        if (report.value && !running.value) emit('generate-document', report.value.id)
+      },
+      canGenerateDocument: computed(() => !!report.value && !running.value && !starting.value),
     }
   },
 })
