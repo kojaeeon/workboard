@@ -1,0 +1,64 @@
+<!-- 문서 생성: 생성 스냅샷의 셀 데이터 미리보기이며 ODS 인쇄 배치 자체를 렌더링하지는 않습니다. -->
+<section class="page" th:fragment="content">
+  <h1 class="page-title">문서 생성</h1>
+  <p class="muted page-subtitle">수정 가능한 ODS 양식에 고정 내용과 UI 테스트 결과를 담습니다.</p>
+  <q-tabs v-model="area" align="left" class="full-width">
+    <q-tab name="generate" label="문서 생성"></q-tab><q-tab name="templates" label="양식 관리"></q-tab><q-tab name="history" label="생성 이력"></q-tab>
+  </q-tabs>
+  <div v-show="area === 'generate'" class="documentgen-layout">
+    <q-card class="column column-gap full-width">
+      <div class="text-h6">생성 정보</div>
+      <q-select v-model="form.templateId" :options="templates.map(t => ({label: `${t.title} · ${t.version}`, value: t.id}))" emit-value map-options label="ODS 양식" outlined :disable="busy" class="full-width"></q-select>
+      <q-select v-model="form.mode" :options="[{label:'예시 결과 · 실제 실행 아님',value:'sample'}, {label:'UI 테스트 실행 결과',value:'ui-test'}, {label:'정적 문서 · 결과 없음',value:'static'}]" emit-value map-options label="문서 데이터" outlined :disable="busy" class="full-width"></q-select>
+      <q-select v-if="form.mode === 'ui-test'" v-model="form.runId" :options="runs.map(r => ({label: `${r.title} · ${r.status} · ${r.id}`, value:r.id}))" emit-value map-options label="완료된 테스트 실행" outlined :disable="busy" class="full-width" options-dense></q-select>
+      <span v-if="form.mode === 'ui-test' &amp;&amp; !runs.length" class="muted">완료된 실행이 없습니다. UI 테스트를 실행하거나 예시 결과를 선택하세요.</span>
+      <q-input v-model="form.title" label="문서 제목 *" outlined :disable="busy" maxlength="200" class="full-width"></q-input>
+      <q-input v-model="form.project" label="프로젝트" outlined :disable="busy" maxlength="100" class="full-width"></q-input>
+      <q-input v-model="form.author" label="작성자" outlined :disable="busy" maxlength="100" class="full-width"></q-input>
+      <q-input v-model="form.reviewNote" label="검토 의견" type="textarea" outlined :disable="busy" maxlength="4000" class="full-width"></q-input>
+      <q-checkbox v-model="form.includeEvidence" label="스크린샷 증적 포함" :disable="busy || form.mode === 'static'"></q-checkbox>
+      <q-btn label="ODS 생성·미리보기" icon="description" color="primary" :loading="busy" :disable="!ready" @click="generate" class="full-width"></q-btn>
+      <q-btn flat label="목록 새로고침" icon="refresh" :loading="loading" @click="refresh"></q-btn>
+      <span class="text-caption muted">생성할 때마다 새 파일로 보관합니다. 입력을 바꾸면 현재 다운로드 연결을 초기화합니다.</span>
+    </q-card>
+    <q-card class="column column-gap full-width min-w-0 documentgen-preview">
+      <template v-if="result &amp;&amp; model">
+        <div class="row items-center justify-between full-width row-gap">
+          <div><div class="text-h6">{{ model.title }}</div><div class="muted">{{ model.source }} · {{ model.status }}</div></div>
+          <q-btn color="primary" label="ODS 다운로드" icon="download" :href="`/api/document-generation/generations/${result.generation.id}/file`"></q-btn>
+        </div>
+        <span class="text-caption muted">셀 데이터 미리보기 · 서식과 인쇄 배치는 다운로드한 ODS에서 확인하세요.</span>
+        <q-banner v-if="model.warnings.length" class="full-width"><div v-for="warning in model.warnings" :key="warning">{{ warning }}</div></q-banner>
+        <q-tabs v-model="tab" align="left" class="full-width"><q-tab name="summary" label="요약"></q-tab><q-tab name="cases" label="케이스"></q-tab><q-tab name="steps" label="업무 단계"></q-tab><q-tab name="evidence" label="증적"></q-tab><q-tab name="actions" label="실행 상세"></q-tab></q-tabs>
+        <div v-if="tab === 'summary'" class="column column-gap full-width">
+          <div>{{ model.project }} · 작성자 {{ model.author || '미입력' }} · {{ model.date }}</div>
+          <div>케이스 {{ model.cases.length }}개 · 업무 단계 {{ model.steps.length }}개 · 실행 동작 {{ model.actions.length }}개</div>
+          <div class="documentgen-note">{{ model.reviewNote || '검토 의견 없음' }}</div>
+          <span class="muted">양식 버전 {{ result.generation.templateVersion }} · 생성 {{ dateTime(result.generation.createdAt) }}</span>
+        </div>
+        <div v-else-if="tab === 'evidence'" class="column column-gap full-width">
+          <span v-if="!model.evidence.length" class="muted">포함된 증적이 없습니다.</span>
+          <figure v-for="image in model.evidence" :key="image.id" class="full-width" style="margin:0"><figcaption>{{ image.id }} · {{ image.caseId }} · {{ image.stepId }} · {{ image.caption }}</figcaption><img :src="`/api/document-generation/generations/${result.generation.id}/evidence/${image.id}`" :alt="`${image.stepId} ${image.caption}`"></figure>
+        </div>
+        <q-table v-else flat bordered class="full-width" :columns="columns" :rows="records" :row-key="tab === 'actions' ? 'number' : 'id'" :pagination="{ rowsPerPage: 15 }" wrap-cells no-data-label="표시할 결과가 없습니다."></q-table>
+      </template>
+      <template v-else><div class="text-h6">ODS 미리보기</div><span class="muted">양식과 문서 데이터를 선택하고 ODS 생성·미리보기를 누르세요.</span></template>
+    </q-card>
+  </div>
+  <q-card v-show="area === 'templates'" class="column column-gap full-width">
+    <div class="text-h6">양식 수정·등록</div>
+    <p>양식을 다운로드해 Calc 또는 Excel에서 수정한 뒤 새 버전으로 등록하세요. 고정 문구·셀 서식·시트명·이름 범위 위치를 변경할 수 있습니다.</p>
+    <p class="muted">CASE_ROW(8열), STEP_ROW(11열), ACTION_ROW(10열)의 열 순서와 이름 범위를 유지하세요. 반복표는 각각 별도 시트에 두며 표 아래 행은 생성 결과로 교체됩니다. 양식안내 시트에 연결 규칙을 제공합니다.</p>
+    <div v-for="item in templates" :key="item.id" class="row items-center full-width row-gap"><span class="grow">{{ item.title }} · {{ item.version }}</span><q-btn flat icon="download" label="양식 다운로드" :href="`/api/document-generation/templates/${item.id}/file`"></q-btn></div>
+    <q-separator class="full-width"></q-separator>
+    <q-input v-model="uploadTitle" label="새 양식 이름" outlined maxlength="100" class="full-width" :disable="uploading"></q-input>
+    <label class="full-width">수정 ODS 파일 (2MB 이하)<input type="file" accept=".ods" @change="chooseFile" :disabled="uploading" aria-label="수정 ODS 파일"></label>
+    <span class="muted">{{ uploadFile?.name || '파일을 선택하세요.' }}</span>
+    <q-btn color="primary" label="새 버전 등록" icon="upload" :disable="!uploadFile || !uploadTitle.trim()" :loading="uploading" @click="upload"></q-btn>
+  </q-card>
+  <q-card v-show="area === 'history'" class="column column-gap full-width">
+    <div class="row full-width items-center justify-between"><div class="text-h6">생성 이력 · 최근 100개</div><q-btn flat label="새로고침" icon="refresh" @click="refresh" :loading="loading"></q-btn></div>
+    <span v-if="!history.length" class="muted">생성된 문서가 없습니다.</span>
+    <div v-for="item in history" :key="item.id" class="row full-width items-center row-gap"><span class="grow">{{ item.title }} · {{ item.status }} · {{ dateTime(item.createdAt) }}</span><q-btn flat label="열기" @click="open(item.id)"></q-btn><q-btn flat label="ODS 다운로드" icon="download" :href="`/api/document-generation/generations/${item.id}/file`"></q-btn></div>
+  </q-card>
+</section>

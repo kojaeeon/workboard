@@ -1,0 +1,31 @@
+[data-workboard-page='document-generation'] .documentgen-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 32%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+[data-workboard-page='document-generation'] .documentgen-preview {
+  overflow-wrap: anywhere;
+}
+[data-workboard-page='document-generation'] .documentgen-preview td {
+  white-space: normal;
+  min-width: 90px;
+  max-width: 350px;
+  vertical-align: top;
+}
+[data-workboard-page='document-generation'] .documentgen-preview img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+[data-workboard-page='document-generation'] .documentgen-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  [data-workboard-page='document-generation'] .documentgen-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
