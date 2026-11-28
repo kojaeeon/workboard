@@ -89,6 +89,7 @@ public class ScenarioParser {
           "dblclick",
           "text",
           "fill",
+          "jsfill",
           "select",
           "check",
           "uncheck",
@@ -123,7 +124,8 @@ public class ScenarioParser {
         syscode.isEmpty()
       ) throw new IllegalArgumentException(action + ": 대상을 지정하세요.");
       if (
-        Set.of("text", "fill", "select", "press", "assert_text").contains(action) && !hasValue
+        Set.of("text", "fill", "jsfill", "select", "press", "assert_text").contains(action) &&
+        !hasValue
       ) throw new IllegalArgumentException(action + ": value가 필요합니다.");
       if (nth != null && nth < 0) throw new IllegalArgumentException("nth는 0 이상이어야 합니다.");
       if (timeout != null) checkTimeout(timeout);

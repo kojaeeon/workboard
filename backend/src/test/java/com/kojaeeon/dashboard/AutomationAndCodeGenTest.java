@@ -31,6 +31,28 @@ class AutomationAndCodeGenTest {
   }
 
   @Test
+  void jsfillKeepsLeadingZerosAndAllowsExplicitEmptyValues() {
+    var scenario = parser.parse(
+      "---\nstep:\n - {action: jsfill, id: customerNo, value: '001234'}\n - {action: jsfill, selector: '#memo', value: ''}\n---"
+    );
+    assertThat(scenario.steps())
+      .extracting(ScenarioParser.Step::action)
+      .containsExactly("jsfill", "jsfill");
+    assertThat(scenario.steps().get(0).stringValue()).isEqualTo("001234");
+    assertThat(scenario.steps().get(1).stringValue()).isEmpty();
+    for (String step : List.of(
+      "{action: jsfill, id: customerNo}",
+      "{action: jsfill, id: customerNo, value: null}",
+      "{action: jsfill, value: abc}",
+      "{action: jsfill, id: customerNo, value: {nested: no}}"
+    )) {
+      assertThatThrownBy(() -> parser.parse("---\nstep: [" + step + "]\n---")).isInstanceOf(
+        IllegalArgumentException.class
+      );
+    }
+  }
+
+  @Test
   void invalidScenariosAreRejectedBeforeLaunching() {
     for (String source : List.of(
       "# no frontmatter",

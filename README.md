@@ -78,6 +78,10 @@ Thymeleaf가 공통 레이아웃과 메뉴별 HTML을 제공합니다. 기존 �
 
 시나리오 형식과 지원 동작은 [기본 예시](examples/ui-test-smoke.md), 별도 브라우저 설정은 [브라우저 MD 예시](examples/browser.md)를 참고하세요. 브라우저 MD에 명시한 필드만 덮어쓰며 viewport도 필드별로 병합합니다. 화면의 URL·표시 스위치가 최종 실행값입니다. 잘못된 브라우저 MD는 실행을 차단합니다. 기존 Edge 등은 `executable_path`로 지정할 수 있습니다.
 
+일반 입력이 막히는 입력란에는 `action: jsfill`과 `id` 또는 `selector`, `value`를 지정할 수 있습니다.
+JavaScript로 input·textarea 값을 설정하고 input/change 이벤트를 발생시킵니다.
+사용법과 제한은 [jsfill 입력 가이드](docs/ui-test-jsfill.md)를 참고하세요.
+
 결과는 `data/ui_tests/<실행 ID>/`에 보관합니다. 성공은 `final.png`, 실패는 `failure.png`, 명시한 screenshot 단계는 번호별 PNG를 남기며, `result.json`, `trace.zip`, `browser.json`, `worker.log`를 화면에서 다운로드할 수 있습니다. 실행 시 브라우저를 자동 다운로드하지 않습니다. 폐쇄망에서는 Java Playwright 버전에 맞는 브라우저 캐시도 함께 복사하세요. 강제 중지가 필요한 경우에는 trace 파일이 완성되지 않을 수 있습니다.
 
 ## 코드 생성

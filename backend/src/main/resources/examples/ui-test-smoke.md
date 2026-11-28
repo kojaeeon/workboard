@@ -43,6 +43,7 @@ step:
 
 - `menu`, `click`, `dblclick`: 지정한 대상을 클릭합니다.
 - `text` / `fill`: `label` 또는 `selector`로 찾은 입력란에 `value`를 입력합니다.
+- `jsfill`: 보이는 input·textarea에 JS로 `value`를 설정하고 input/change 이벤트를 발생시킵니다. `id`, `selector` 등으로 대상을 지정하며 readonly 속성은 변경하지 않습니다.
 - `select`: HTML select의 option value를 지정합니다. 커스텀 콤보는 클릭 단계로 표현합니다.
 - `check`, `uncheck`, `press`: 체크박스 또는 키보드를 조작합니다.
 - `assert_visible`, `assert_text`: 보임 여부 또는 `value` 문자열 포함 여부를 검증합니다.
@@ -73,3 +74,18 @@ step:
     selector: "#result"
     value: 조회 완료
 ```
+
+## 일반 입력이 막힐 때
+
+```yaml
+step:
+  - action: jsfill
+    id: customerNo
+    value: '00123456'
+  - action: click
+    role: button
+    name: 조회
+```
+
+대상·value는 필수이며 빈 문자열은 입력란을 비웁니다. input·textarea 이외의 대상이나
+이벤트 처리 직후 값이 되돌아온 경우에는 실패합니다. 프레임워크의 업무 데이터 반영은 별도 확인하세요.

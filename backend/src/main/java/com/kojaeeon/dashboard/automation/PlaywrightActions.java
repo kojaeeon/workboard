@@ -184,6 +184,28 @@ public class PlaywrightActions {
         step.stringValue(),
         new Locator.FillOptions().setTimeout(limit)
       );
+      // readonly 등으로 일반 fill이 동작하지 않는 입력란에 명시적으로 사용합니다.
+      // 값은 JS 문자열에 이어 붙이지 않고 별도 인수로 전달합니다.
+      case "jsfill" -> target.evaluate(
+        """
+        (input, value) => {
+          const view = input.ownerDocument.defaultView;
+          const prototype = input instanceof view.HTMLInputElement
+            ? view.HTMLInputElement.prototype
+            : input instanceof view.HTMLTextAreaElement
+              ? view.HTMLTextAreaElement.prototype
+              : null;
+          if (!prototype) throw new Error('jsfill: input 또는 textarea를 지정하세요.');
+          const setter = Object.getOwnPropertyDescriptor(prototype, 'value').set;
+          setter.call(input, value);
+          input.dispatchEvent(new view.Event('input', { bubbles: true }));
+          input.dispatchEvent(new view.Event('change', { bubbles: true }));
+          if (input.value !== value) throw new Error('jsfill: 입력값이 반영되지 않았습니다.');
+        }
+        """,
+        step.stringValue(),
+        new Locator.EvaluateOptions().setTimeout(limit)
+      );
       case "select" -> target.selectOption(
         step.stringValue(),
         new Locator.SelectOptionOptions().setTimeout(limit)
